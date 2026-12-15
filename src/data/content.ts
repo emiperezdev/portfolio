@@ -1,5 +1,6 @@
-import cv from "../assets/Emiliano_Perez_Murillo_CV.pdf";
 import photo from "../assets/emiliano.jpg";
+
+const cv = "/Emiliano_Perez_Murillo_CV.pdf";
 
 export const profile = {
   name: "Emiliano Pérez Murillo",
