@@ -51,9 +51,10 @@ export interface Dictionary {
     city: string;
     remote: string;
     heroTitle: string;
-    lede: (years: number) => string;
+    /** `years` arrives pre-formatted (e.g. "3+") so every place that shows it stays consistent. */
+    lede: (years: string) => string;
     openTo: string;
-    facts: (v: { years: number; stack: string[]; location: string }) => Fact[];
+    facts: (v: { years: string; stack: string[]; location: string }) => Fact[];
   };
   describeSite: (v: { role: string; stack: string[]; city: string; openTo: string }) => string;
   projects: Record<ProjectId, ProjectCopy>;

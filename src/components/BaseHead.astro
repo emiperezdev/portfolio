@@ -35,11 +35,9 @@ const canonical = absolute(locale);
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
-{/* Runs before first paint so the saved theme never flashes. */}
+{/* Runs before first paint so the saved theme never flashes. Light is the default; dark only if the visitor chose it. */}
 <script is:inline define:vars={{ DARK_CLASS, JS_CLASS, THEME_DARK, THEME_KEY }}>
   const root = document.documentElement;
   root.classList.add(JS_CLASS);
-  const saved = localStorage.getItem(THEME_KEY);
-  const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
-  root.classList.toggle(DARK_CLASS, saved ? saved === THEME_DARK : prefersDark);
+  root.classList.toggle(DARK_CLASS, localStorage.getItem(THEME_KEY) === THEME_DARK);
 </script>

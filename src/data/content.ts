@@ -47,7 +47,8 @@ export interface Content {
 /** Merges language-independent data with the dictionary for one locale. */
 export function getContent(locale: Locale): Content {
   const d = dictionaries[locale];
-  const { stack, yearsOfExperience: years, ...contact } = identity;
+  const { stack, yearsOfExperience, ...contact } = identity;
+  const years = `${yearsOfExperience}+`; // "3+": at least three years
   const { role, city, remote, openTo } = d.profile;
   const location = `${city} (${remote})`;
 
