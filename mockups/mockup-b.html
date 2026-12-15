@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emiliano Pérez Murillo — Full Stack Engineer · Mockup B (Product Engineer)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --bg2:#f6f7f9; --fg:#0b0d12; --muted:#5b6270; --line:#e4e7ec; --accent:#4f46e5; --accent2:#06b6d4; --card:#ffffff; --shadow:0 20px 50px -20px rgba(15,23,42,.25);
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+[data-theme=dark]{ --bg:#07080c; --bg2:#0d0f15; --fg:#f2f4f8; --muted:#8b93a5; --line:#1d212b; --accent:#818cf8; --accent2:#22d3ee; --card:#0f121a; --shadow:0 20px 60px -20px rgba(0,0,0,.8); }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.mono{font-family:var(--mono)}
+nav.bar{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line)}
+nav.bar .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+nav.bar .l{font-weight:700;letter-spacing:-.01em}
+nav.bar .l span{color:var(--accent)}
+nav.bar .r{display:flex;gap:22px;align-items:center;font-size:14px}
+nav.bar a{text-decoration:none;color:var(--muted)}
+nav.bar a:hover{color:var(--fg)}
+#toggle{background:var(--bg2);border:1px solid var(--line);color:var(--fg);width:34px;height:34px;border-radius:8px;cursor:pointer}
+@media(max-width:700px){nav.bar .r a.hm{display:none}}
+
+.hero{padding:clamp(48px,8vw,104px) 0 64px;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;border:1px solid var(--line);background:var(--bg2);padding:5px 12px;border-radius:999px;color:var(--muted)}
+.pill i{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
+h1{font-size:clamp(40px,6.4vw,76px);font-weight:800;letter-spacing:-.04em;line-height:1.02;margin:20px 0 16px}
+h1 .g{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:52ch}
+.sub b{color:var(--fg);font-weight:600}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.btn{display:inline-flex;gap:8px;align-items:center;padding:11px 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);text-decoration:none;font-size:14.5px;font-weight:500;transition:.15s}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.primary{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.term{border:1px solid var(--line);background:var(--card);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;font-family:var(--mono);font-size:13px}
+.term .tb{display:flex;gap:6px;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.term .tb i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.term pre{padding:18px;line-height:1.8;white-space:pre-wrap;color:var(--muted)}
+.term .k{color:var(--accent)} .term .s{color:var(--accent2)} .term .w{color:var(--fg)}
+
+section{padding:clamp(48px,7vw,88px) 0}
+.sh{display:flex;align-items:baseline;gap:14px;margin-bottom:36px;flex-wrap:wrap}
+.sh .n{font-family:var(--mono);color:var(--accent);font-size:14px}
+h2{font-size:clamp(28px,4vw,42px);font-weight:700;letter-spacing:-.03em}
+.sh p{color:var(--muted);width:100%}
+
+/* Case studies */
+.case{border:1px solid var(--line);border-radius:20px;background:var(--bg2);overflow:hidden;margin-bottom:36px}
+.case-top{display:grid;grid-template-columns:1fr 1.1fr}
+@media(max-width:900px){.case-top{grid-template-columns:1fr}}
+.case-info{padding:clamp(24px,4vw,44px)}
+.case-info .kind{font-family:var(--mono);font-size:12.5px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+.case-info h3{font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-.04em;margin:8px 0 12px;line-height:1}
+.case-info .one{color:var(--muted);font-size:17px}
+.case-info .live{display:inline-flex;gap:8px;margin-top:22px;color:var(--fg);font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent)}
+.case-shot{padding:clamp(18px,3vw,32px);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 16%,transparent),color-mix(in srgb,var(--accent2) 12%,transparent));display:grid;align-items:center}
+.browser{border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.browser .bt{display:flex;gap:6px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.browser .bt i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.browser .bt span{margin-left:10px;font-family:var(--mono);font-size:11.5px;color:var(--muted);background:var(--bg2);padding:2px 10px;border-radius:6px;flex:1;max-width:260px}
+.browser .bb{aspect-ratio:16/10;display:grid;place-items:center;color:var(--muted);font-size:13.5px;text-align:center;padding:16px;background:repeating-linear-gradient(45deg,transparent 0 12px,color-mix(in srgb,var(--line) 50%,transparent) 12px 13px)}
+.case-body{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+@media(max-width:900px){.case-body{grid-template-columns:1fr}}
+.case-body>div{padding:clamp(20px,3vw,32px);border-left:1px solid var(--line)}
+.case-body>div:first-child{border-left:0}
+@media(max-width:900px){.case-body>div{border-left:0;border-top:1px solid var(--line)}.case-body>div:first-child{border-top:0}}
+.case-body h4{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px;font-weight:500}
+.case-body p{font-size:15.5px}
+.case-body ul{list-style:none;font-size:15px}
+.case-body li{padding:3px 0}
+.case-body li::before{content:"→ ";color:var(--accent)}
+.stack{display:flex;flex-wrap:wrap;gap:7px;padding:18px clamp(20px,3vw,32px);border-top:1px solid var(--line);background:var(--bg)}
+.stack span{font-family:var(--mono);font-size:12px;padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg2);color:var(--muted)}
+
+/* Experience */
+.xp{border-left:1px solid var(--line);margin-left:6px}
+.xp-i{position:relative;padding:0 0 34px 28px}
+.xp-i::before{content:"";position:absolute;left:-5px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.xp-i .d{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.xp-i h3{font-size:20px;font-weight:600;letter-spacing:-.01em;margin:2px 0 6px}
+.xp-i h3 span{color:var(--accent)}
+.xp-i p{color:var(--muted);max-width:68ch}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--bg2)}
+.card h4{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:12px;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13.5px;padding:3px 10px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
+.card.big{font-size:16px}
+.card.big b{display:block;font-size:17px;margin-bottom:2px}
+.card.big span{color:var(--muted);font-size:14px}
+
+.cta-end{text-align:center;border:1px solid var(--line);border-radius:24px;padding:clamp(36px,6vw,72px) 24px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 14%,var(--bg2)),var(--bg2))}
+.cta-end h2{margin-bottom:12px}
+.cta-end p{color:var(--muted);margin-bottom:26px}
+.cta-end .ctas{justify-content:center}
+footer{padding:34px 0 50px;color:var(--muted);font-size:13.5px;text-align:center}
+</style>
+</head>
+<body>
+<nav class="bar"><div class="wrap">
+  <div class="l">emiliano<span>.dev</span></div>
+  <div class="r">
+    <a class="hm" href="#projects">Projects</a><a class="hm" href="#experience">Experience</a><a class="hm" href="#skills">Skills</a><a href="#contact">Contact</a>
+    <button id="toggle" aria-label="Toggle theme">◐</button>
+  </div>
+</div></nav>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <span class="pill"><i></i>León, Mexico (Remote) · Open to US &amp; nearshore roles</span>
+      <h1>Emiliano Pérez Murillo<br><span class="g">Full Stack Engineer</span></h1>
+      <p class="sub">I build products end to end: <b>real-time fintech dashboards</b> for banks and brokerage firms, and a <b>SaaS I built and sell on my own</b>. TypeScript · React · Node.js · Python · AWS.</p>
+      <div class="ctas">
+        <a class="btn primary" href="assets/cv.pdf" target="_blank" rel="noopener">Download CV ↓</a>
+        <a class="btn" href="https://www.linkedin.com/in/emiliano-perez-247985219/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="https://github.com/emiperezdev" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" href="mailto:emiperez.dev@gmail.com">emiperez.dev@gmail.com</a>
+      </div>
+    </div>
+    <div class="term">
+      <div class="tb"><i></i><i></i><i></i></div>
+<pre><span class="k">const</span> <span class="w">emiliano</span> = {
+  role: <span class="s">"Full Stack Engineer"</span>,
+  experience: <span class="s">"3 years"</span>,
+  stack: [<span class="s">"TypeScript"</span>, <span class="s">"React"</span>,
+          <span class="s">"Node.js"</span>, <span class="s">"Python"</span>, <span class="s">"AWS"</span>],
+  domain: [<span class="s">"Fintech"</span>, <span class="s">"SaaS"</span>],
+  location: <span class="s">"León, Mexico (Remote)"</span>,
+  english: <span class="s">"C1"</span>,
+};</pre>
+    </div>
+  </div>
+
+  <section id="projects">
+    <div class="sh"><span class="n">01</span><h2>Projects</h2><p>Two products I designed, built and shipped. Both live.</p></div>
+
+    <article class="case">
+      <div class="case-top">
+        <div class="case-info">
+          <div class="kind">SaaS · Founder</div>
+          <h3>Promolu</h3>
+          <p class="one">Digital loyalty cards that live in the customer's Apple Wallet and Google Wallet. Active paying clients in Latin America and the US.</p>
+          <a class="live" href="https://promolu.com" target="_blank" rel="noopener">View live → promolu.com</a>
+        </div>
+        <div class="case-shot"><div class="browser"><div class="bt"><i></i><i></i><i></i><span>promolu.com</span></div><div class="bb">[ Screenshot placeholder — dashboard or wallet card ]</div></div></div>
+      </div>
+      <div class="case-body">
+        <div><h4>Problem</h4><p>Businesses need a way to bring customers back, but paper cards get lost and offer no way to contact customers.</p></div>
+        <div><h4>Solution</h4><ul><li>Stamps, points, memberships and coupon book</li><li>Automatic notifications: geolocation (200 m), birthdays, inactivity</li><li>Instant promotions</li></ul></div>
+        <div><h4>My role</h4><p>Creator and sole developer: product, architecture, build and deployment. I also sell it on my own.</p></div>
+      </div>
+      <div class="stack"><span>TypeScript</span><span>Next.js</span><span>React</span><span>Fastify</span><span>PostgreSQL</span><span>Drizzle ORM</span><span>Stripe</span><span>Apple Wallet</span><span>Google Wallet</span><span>Cloudflare</span><span>Railway</span></div>
+    </article>
+
+    <article class="case">
+      <div class="case-top">
+        <div class="case-info">
+          <div class="kind">Sales system · In production</div>
+          <h3>Zaperia</h3>
+          <p class="one">A sales system for shoe stores that sell by sample, without holding stock. Running in production at a shoe store.</p>
+          <a class="live" href="https://zaperia.com" target="_blank" rel="noopener">View live → zaperia.com</a>
+        </div>
+        <div class="case-shot"><div class="browser"><div class="bt"><i></i><i></i><i></i><span>zaperia.com</span></div><div class="bb">[ Screenshot placeholder — sales flow ]</div></div></div>
+      </div>
+      <div class="case-body">
+        <div><h4>Problem</h4><p>Stores that sell from samples don't carry stock, and generic POS software doesn't fit that workflow.</p></div>
+        <div><h4>Solution</h4><p>A sales system designed around selling by sample, with PostgreSQL Row-Level Security for data isolation.</p></div>
+        <div><h4>My role</h4><p>Creator and sole developer: design, backend, frontend and deployment.</p></div>
+      </div>
+      <div class="stack"><span>TypeScript</span><span>Next.js</span><span>React</span><span>Fastify</span><span>PostgreSQL + RLS</span><span>Drizzle ORM</span><span>Cloudflare</span><span>Railway</span></div>
+    </article>
+
+    <a class="case" href="https://calzadomia.com" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:clamp(20px,3vw,30px);text-decoration:none;flex-wrap:wrap">
+      <div><div style="font-family:var(--mono);font-size:12.5px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em">Also built · Landing page</div>
+      <div style="font-size:24px;font-weight:700;letter-spacing:-.02em;margin:4px 0">Calzado Mía</div>
+      <div style="color:var(--muted)">B2B landing for a footwear manufacturer selling wholesale to distributors and retail chains.</div></div>
+      <span style="font-weight:600;border-bottom:2px solid var(--accent)">calzadomia.com ↗</span>
+    </a>
+  </section>
+
+  <section id="experience">
+    <div class="sh"><span class="n">02</span><h2>Experience</h2></div>
+    <div class="xp">
+      <div class="xp-i"><div class="d">Sep 2024 – Present</div><h3>Full Stack Developer · <span>CBQA</span></h3><p>Web and mobile apps in TypeScript, React and Node.js (Fastify, Express) on AWS Serverless. Android in-app purchases with Google services. Complex SQL stored procedures.</p></div>
+      <div class="xp-i"><div class="d">Feb 2024 – Sep 2024</div><h3>Full Stack Developer · <span>Financial Solutions</span></h3><p>Real-time financial dashboards for banks and brokers. Backend in Python (Django REST Framework), frontend in React. SQL, Docker, AWS.</p></div>
+      <div class="xp-i"><div class="d">Jan 2023 – Mar 2023</div><h3>Freelance · <span>Imprenta ABC</span></h3><p>Inventory and sales-control system that reduced losses and material theft.</p></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="sh"><span class="n">03</span><h2>About</h2></div>
+    <p style="font-size:clamp(18px,2.2vw,22px);max-width:62ch;color:var(--muted)">Full stack engineer with 3 years of experience in fintech, building <b style="color:var(--fg)">real-time dashboards for banks and brokerage firms</b>. I'm also the founder of a SaaS product that I built and sell on my own.</p>
+  </section>
+
+  <section id="skills">
+    <div class="sh"><span class="n">04</span><h2>Skills</h2></div>
+    <div class="grid2">
+      <div class="card"><h4>Languages</h4><div class="tags"><span>TypeScript</span><span>JavaScript</span><span>Python</span><span>SQL</span></div></div>
+      <div class="card"><h4>Frontend</h4><div class="tags"><span>React</span><span>Next.js</span><span>shadcn/ui</span><span>HTML</span><span>CSS</span></div></div>
+      <div class="card"><h4>Backend</h4><div class="tags"><span>Node.js</span><span>Express</span><span>Fastify</span><span>Django REST Framework</span><span>REST APIs</span><span>Stripe</span></div></div>
+      <div class="card"><h4>Data</h4><div class="tags"><span>PostgreSQL</span><span>Drizzle ORM</span></div></div>
+      <div class="card"><h4>Cloud &amp; Tools</h4><div class="tags"><span>AWS Serverless</span><span>Cloudflare</span><span>Railway</span><span>Docker</span><span>Git</span><span>GitHub</span><span>Postman</span></div></div>
+    </div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="card big"><b>AWS Certified Cloud Practitioner</b><span>Certification</span></div>
+      <div class="card big"><b>B.S. Software Engineering</b><span>Universidad La Salle Bajío · 2021–2025</span></div>
+      <div class="card big"><b>English C1</b><span>Professional working proficiency</span></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="cta-end">
+      <h2>Let's build something.</h2>
+      <p>Open to remote roles with US companies and nearshore agencies.</p>
+      <div class="ctas">
+        <a class="btn primary" href="mailto:emiperez.dev@gmail.com">emiperez.dev@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/emiliano-perez-247985219/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="https://github.com/emiperezdev" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" href="assets/cv.pdf" target="_blank" rel="noopener">CV (PDF) ↓</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>© 2026 Emiliano Pérez Murillo · León, Mexico (Remote)</footer>
+<script>
+(function(){
+  var r=document.documentElement,s=localStorage.getItem('theme');
+  if(!s)s=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+  r.dataset.theme=s;
+  document.getElementById('toggle').onclick=function(){
+    r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';
+    localStorage.setItem('theme',r.dataset.theme);
+  };
+})();
+</script>
+</body>
+</html>

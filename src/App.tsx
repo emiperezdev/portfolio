@@ -1,35 +1,21 @@
-import "@fontsource/raleway/400.css";
-import "@fontsource/open-sans/700.css";
-import { Grid } from "@chakra-ui/react";
-import { Media } from "./components/media/Media";
-import { Border } from "./components/Border";
-import "./App.css";
-import { ExperienceSection } from "./components/experience/ExperienceSection";
-import { NavBar } from "./components/NavBar/NavBar";
-import { ProjectsSection } from "./components/projects/ProjectsSection";
-import { SocialSection } from "./components/social/SocialSection";
-import { EmailSection } from "./components/email/EmailSection";
-import { SmallProject } from "./components/projects/SmallProject";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/space-grotesk/500.css";
+import "@fontsource/space-grotesk/700.css";
+import { ScrollProgress } from "@/components/motion";
+import { Main } from "@/sections/Main";
+import { Sidebar } from "@/sections/Sidebar";
 
 function App() {
   return (
-    <>
-      <Grid
-        maxWidth="735px"
-        paddingX={{ base: "20px", md: "0" }}
-        margin="0 auto"
-        as='main'
-      >
-        <NavBar />
-        <Media />
-        <Border />
-        <ExperienceSection />
-        <ProjectsSection />
-        <SmallProject />
-        <SocialSection />
-        <EmailSection />
-      </Grid>
-    </>
+    <div className="ambient min-h-screen">
+      <ScrollProgress />
+      <div className="mx-auto grid max-w-[1180px] items-start gap-8 px-4 pb-16 pt-6 md:px-8 lg:grid-cols-[340px_1fr]">
+        <Sidebar />
+        <Main />
+      </div>
+    </div>
   );
 }
 
