@@ -26,9 +26,9 @@ const { links, content: { ui, profile } } = Astro.props;
   aria-label={ui.nav.label}
   class="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto border-0 bg-background p-0 text-foreground open:animate-[menu-in_.2s_ease-out]"
 >
-  <div class="mx-auto flex min-h-full max-w-[1180px] flex-col px-5">
+  <div class="mx-auto flex min-h-full max-w-page flex-col px-5">
     <div class="flex items-center justify-between py-5">
-      <span class="font-display text-lg font-bold">{profile.shortName}</span>
+      <span class="font-display text-lg font-bold">{profile.name}</span>
       <button id="menu-close" type="button" aria-label={ui.nav.closeMenu} class={iconButton}><X /></button>
     </div>
     <nav class="flex flex-1 flex-col justify-center gap-1 py-8" aria-label={ui.nav.label}>

@@ -19,14 +19,18 @@ const links = [
   { href: `#${SECTION.skills}`, label: ui.nav.skills },
 ];
 ---
-<!-- Floating pill: full width on mobile, only as wide as its content from md up. -->
-<div class="pointer-events-none fixed inset-x-0 top-4 z-20 flex justify-center px-4">
+<!-- Floating pill: full width on mobile, only as wide as its content from md up.
+     Slides away on scroll down and back on scroll up (scripts/smart-nav.ts). -->
+<div
+  class="pointer-events-none fixed inset-x-0 top-4 z-20 flex justify-center px-4 transition-transform duration-300 ease-out motion-reduce:transition-none data-hidden:-translate-y-[calc(100%+1.5rem)]"
+  data-smart-nav
+>
   <nav
     class="pointer-events-auto flex w-full items-center justify-between gap-2 rounded-full border bg-background/80 py-1.5 pl-5 pr-1.5 shadow-sm backdrop-blur-md md:w-auto"
     aria-label={ui.nav.label}
   >
-    <a href={`#${SECTION.top}`} class="mr-2 shrink-0 font-display text-[17px] font-bold">{profile.shortName}</a>
-    <div class="flex items-center gap-0.5">
+    <a href={`#${SECTION.top}`} class="mr-2 min-w-0 truncate font-display text-[15px] font-bold min-[380px]:text-[17px]">{profile.name}</a>
+    <div class="flex shrink-0 items-center gap-0.5">
       {links.map((l) => (
         <a href={l.href} class="hidden rounded-full px-3.5 py-2 text-sm text-muted-foreground transition-colors hover:bg-border hover:text-foreground md:block">{l.label}</a>
       ))}
@@ -37,3 +41,7 @@ const links = [
     </div>
   </nav>
 </div>
+
+<script>
+  import "@/scripts/smart-nav";
+</script>

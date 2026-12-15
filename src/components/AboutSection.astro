@@ -1,7 +1,8 @@
 ---
 import { Image } from "astro:assets";
-import { Award, Languages, Trophy } from "lucide-react";
+import { ArrowUpRight, Award, Languages, Trophy } from "lucide-react";
 import type { Content } from "@/data/content";
+import { externalLink } from "@/lib/links";
 import { SECTION } from "@/lib/sections";
 import Section from "./Section.astro";
 
@@ -9,6 +10,7 @@ interface Props {
   content: Content;
 }
 const { content: { profile, ui } } = Astro.props;
+const { credentials: facts, credentialLinks } = profile;
 
 // Display order and icon per credential; keyed by id so reordering the dictionary can't swap icons.
 const credentials = [
@@ -18,29 +20,42 @@ const credentials = [
 ] as const;
 ---
 <Section id={SECTION.about} title={ui.aboutTitle}>
-  <div class="reveal surface grid gap-8 p-6 md:grid-cols-[auto_1fr] md:gap-10 md:p-10">
-    <Image src={profile.photo} alt={profile.name} width={320} height={320} class="size-36 rounded-3xl object-cover md:size-40" />
-    <div class="flex min-w-0 flex-col gap-6">
-      <div class="flex flex-col gap-4">
+  <div class="stagger grid gap-8 md:grid-cols-[200px_1fr] md:gap-14">
+    <Image
+      src={profile.photo}
+      alt={profile.name}
+      width={400}
+      height={400}
+      class="size-36 rounded-2xl object-cover ring-1 ring-border md:size-[200px]"
+    />
+    <div class="flex min-w-0 flex-col gap-8" style="--i:1">
+      <div class="flex flex-col gap-5">
         <div>
-          <p class="font-display text-2xl font-bold leading-tight">{profile.name}</p>
-          <p class="text-muted-foreground">{profile.role}</p>
+          <p class="font-display text-3xl font-bold leading-tight tracking-tight">{profile.name}</p>
+          <p class="mt-1.5 font-mono text-[13px] uppercase tracking-[0.14em] text-primary">{profile.role}</p>
         </div>
-        <p class="max-w-[62ch] text-pretty text-lg leading-relaxed">{profile.about}</p>
+        <p class="max-w-[58ch] text-pretty text-xl leading-relaxed">{profile.about}</p>
       </div>
-      <dl class="grid gap-5 border-t pt-6 sm:grid-cols-3">
-        {credentials.map(({ id, Icon }) => {
-          const c = profile.credentials[id];
+      <dl class="stagger grid divide-y border-y sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        {credentials.map(({ id, Icon }, i) => {
+          const { label, value, sub } = facts[id];
+          const href = credentialLinks[id];
           return (
-            <div class="flex items-start gap-3">
-              <Icon className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
-              <div>
-                <dt class="text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">{c.label}</dt>
-                <dd class="mt-1 font-semibold leading-snug">
-                  {c.value}
-                  {c.sub && <span class="block text-sm font-normal text-muted-foreground">{c.sub}</span>}
-                </dd>
-              </div>
+            <div style={`--i:${i + 1}`} class:list={["relative py-5 sm:px-6 sm:first:pl-0 sm:last:pr-0", href && "group/cred transition-colors hover:bg-muted/50"]}>
+              <dt class="flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.14em] text-muted-foreground">
+                <Icon className="size-4 text-primary" aria-hidden="true" />
+                {label}
+                {href && <ArrowUpRight className="ml-auto size-4 transition group-hover/cred:text-primary" aria-hidden="true" />}
+              </dt>
+              <dd class="mt-2 font-semibold leading-snug">
+                {href ? (
+                  // Stretched link: the whole cell is clickable, but dl keeps valid markup.
+                  <a href={href} {...externalLink} class="after:absolute after:inset-0">
+                    {value}
+                  </a>
+                ) : value}
+                {sub && <span class="mt-1 block text-sm font-normal text-muted-foreground">{sub}</span>}
+              </dd>
             </div>
           );
         })}

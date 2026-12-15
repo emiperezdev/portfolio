@@ -25,6 +25,8 @@ const details = [
   [ui.role, p.role],
   [ui.stack, p.stack.join(", ")],
 ];
+// Decorative window controls of the browser frame.
+const windowDots = ["#ff5f57", "#febc2e", "#28c840"];
 const chip = "rounded-md bg-secondary px-2.5 py-1 text-[13px] text-secondary-foreground";
 ---
 <article
@@ -40,9 +42,7 @@ const chip = "rounded-md bg-secondary px-2.5 py-1 text-[13px] text-secondary-for
   >
     <div class="absolute left-[8%] top-[11%] w-[76%] overflow-hidden rounded-xl border bg-card shadow-[0_28px_60px_-14px_rgb(0_0_0/0.4)] transition-transform duration-500 group-hover:-translate-y-1.5">
       <div class="flex h-7 items-center gap-1.5 border-b bg-secondary px-3" aria-hidden="true">
-        <span class="size-2 rounded-full bg-[#ff5f57]"></span>
-        <span class="size-2 rounded-full bg-[#febc2e]"></span>
-        <span class="size-2 rounded-full bg-[#28c840]"></span>
+        {windowDots.map((color) => <span class="size-2 rounded-full" style={`background:${color}`}></span>)}
         <span class="ml-3 min-w-0 flex-1 truncate rounded bg-background px-2 py-0.5 text-[10px] text-muted-foreground">{host}</span>
       </div>
       <Image

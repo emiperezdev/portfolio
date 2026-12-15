@@ -1,5 +1,6 @@
 // Class names are coupled to the `.js .reveal` rules in src/index.css.
-const REVEAL_CLASS = "reveal";
+// `reveal`: the element itself fades up. `stagger`: its direct children rise one after another (see --i).
+const REVEAL_SELECTOR = ".reveal, .stagger";
 const VISIBLE_CLASS = "in";
 
 const observer = new IntersectionObserver(
@@ -13,4 +14,4 @@ const observer = new IntersectionObserver(
   { rootMargin: "0px 0px -60px 0px" },
 );
 
-document.querySelectorAll(`.${REVEAL_CLASS}`).forEach((el) => observer.observe(el));
+document.querySelectorAll(REVEAL_SELECTOR).forEach((el) => observer.observe(el));

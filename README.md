@@ -19,7 +19,7 @@ Personal portfolio built with Astro, Tailwind CSS v4 and shadcn/ui. Static outpu
 - `src/pages/` — `index.astro` (English, `/`) and `es/index.astro` (Spanish, `/es/`); both render `components/HomePage.astro`
 - `src/components/` — Astro components; `ui/` holds the shadcn/ui button
 - `src/lib/` — shared constants and class presets (theme, sections, button styles)
-- `src/scripts/` — client scripts (scroll reveal)
+- `src/scripts/` — small client scripts: scroll reveal, experience timeline, hide-on-scroll nav
 - `public/` — CV (PDF) and favicon. `robots.txt` is generated from the site URL in `astro.config.mjs`
 
 ## Adding a language

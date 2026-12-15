@@ -13,17 +13,17 @@ const { content: { profile, ui } } = Astro.props;
 ---
 <!-- Always one full screen; the floating nav sits on top of it, so the top padding clears the nav. -->
 <header id={SECTION.top} class="flex min-h-dvh flex-col items-center text-center">
-  <div class="flex flex-1 flex-col items-center justify-center gap-[clamp(16px,3.2dvh,28px)] pb-6 pt-24">
-    <p class="inline-flex max-w-full items-center gap-2.5 rounded-full border px-4 py-2 text-sm text-muted-foreground">
+  <div class="stagger flex flex-1 flex-col items-center justify-center gap-[clamp(16px,3.2dvh,28px)] pb-6 pt-24">
+    <p class="inline-flex max-w-full items-center gap-2.5 rounded-full border px-4 py-2 text-sm text-muted-foreground" style="--i:0">
       <span class="size-2 shrink-0 rounded-full bg-success shadow-[0_0_0_4px_color-mix(in_srgb,var(--success)_20%,transparent)]"></span>
       {profile.openTo}
     </p>
-    <h1 class="flex flex-col items-center font-display text-[clamp(36px,min(8.4vw,12dvh),112px)] font-bold leading-none tracking-[-0.04em]">
+    <h1 style="--i:1" class="flex flex-col items-center font-display text-[clamp(36px,min(8.4vw,12dvh),112px)] font-bold leading-none tracking-[-0.04em]">
       <span class="max-w-[16ch] text-balance">{profile.heroTitle}</span>
       <span class="mt-[0.35em] text-[0.5em] font-medium leading-[1.15] tracking-[-0.03em] text-muted-foreground text-balance">{profile.heroStack}</span>
     </h1>
-    <p class="max-w-[520px] text-pretty text-lg leading-relaxed text-muted-foreground">{profile.lede}</p>
-    <div class="flex flex-wrap justify-center gap-3">
+    <p class="max-w-[520px] text-pretty text-lg leading-relaxed text-muted-foreground" style="--i:2">{profile.lede}</p>
+    <div class="flex flex-wrap justify-center gap-3" style="--i:3">
       <a href={`mailto:${profile.email}`} class={ctaInk}><Mail /> {ui.emailMe}</a>
       <a href={profile.linkedin} {...externalLink} class={ctaOutline}><FaLinkedin /> LinkedIn</a>
       <a href={profile.github} {...externalLink} class={ctaOutline}><FaGithub /> GitHub</a>

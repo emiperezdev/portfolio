@@ -16,7 +16,7 @@ interface Props {
 const content = getContent(Astro.props.locale);
 ---
 <Layout content={content}>
-  <div class="mx-auto max-w-[1180px] px-5 md:px-10">
+  <div class="mx-auto max-w-page px-5 md:px-10">
     <SiteNav content={content} />
     <Hero content={content} />
     <AboutSection content={content} />

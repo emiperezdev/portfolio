@@ -33,16 +33,16 @@ export const en: Dictionary = {
     heroStack: "TypeScript, React, Node.js & Python.",
     lede: (years) =>
       `${years} years of experience, from real-time financial dashboards for banks and brokers to Promolu, the SaaS I built and sell on my own.`,
-    openTo: "Open to remote roles with US companies and nearshore teams.",
+    openTo: "Open to remote or hybrid roles",
     about:
       "I own features end to end, from the database to the customer. That's how I built and run Promolu and Zaperia on my own.",
     credentials: {
       english: { label: "English", value: "C1" },
       certification: { label: "Certification", value: "AWS Certified Cloud Practitioner" },
-      award: { label: "Award", value: "World Educational Robotics 2019", sub: "1st national · 3rd and 7th international" },
+      award: { label: "Award", value: "World Educational Robotics 2019", sub: "1st national · 3rd England · 7th China" },
     },
   },
-  describeSite: ({ role, stack, city, openTo }) => `${role} (${stack.join(", ")}) based in ${city}. ${openTo}`,
+  describeSite: ({ role, stack, city, openTo }) => `${role} (${stack.join(", ")}) based in ${city}. ${openTo}.`,
   projects: {
     promolu: {
       badge: "In production · paying customers",

@@ -1,5 +1,5 @@
 import type { ImageMetadata } from "astro";
-import type { ProjectId, SkillId, WorkId } from "@/i18n/types";
+import type { CredentialId, ProjectId, SkillId, WorkId } from "@/i18n/types";
 import photo from "../assets/emiliano.jpg";
 import calzadomiaDesktop from "../assets/projects/calzadomia-desktop.jpg";
 import calzadomiaMobile from "../assets/projects/calzadomia-mobile.jpg";
@@ -9,15 +9,21 @@ import zaperiaDesktop from "../assets/projects/zaperia-desktop.jpg";
 import zaperiaMobile from "../assets/projects/zaperia-mobile.jpg";
 
 /** Language-independent data. Anything a visitor reads in prose lives in src/i18n. */
+
+/** Credentials that link out to their source. */
+export const credentialLinks: Partial<Record<CredentialId, string>> = {
+  award: "https://www.wermexico.com/wer2019",
+};
+
 export const identity = {
   name: "Emiliano Pérez Murillo",
-  shortName: "Emiliano Pérez",
   email: "emiperez.dev@gmail.com",
   linkedin: "https://www.linkedin.com/in/emiliano-perez-247985219/",
   github: "https://github.com/emiperezdev",
   cv: "/Emiliano_Perez_Murillo_CV.pdf",
   photo,
   yearsOfExperience: 3,
+  credentialLinks,
   stack: ["TypeScript", "React", "Node.js", "Python", "AWS"],
 };
 
