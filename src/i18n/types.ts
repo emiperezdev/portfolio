@@ -1,6 +1,8 @@
 export type ProjectId = "promolu" | "zaperia" | "calzadomia";
 export type WorkId = "cbqa" | "financial-solutions" | "imprenta-abc";
 export type CredentialId = "english" | "certification" | "award";
+/** Everything shown as a key fact in About: the credentials plus the years of experience. */
+export type FactId = "experience" | CredentialId;
 export type SkillId = "languages" | "frontend" | "backend" | "data" | "cloud";
 
 export interface Fact {
@@ -58,8 +60,8 @@ export interface Dictionary {
     /** `years` arrives pre-formatted (e.g. "3+") so every place that shows it stays consistent. */
     lede: (years: string) => string;
     openTo: string;
-    about: string;
-    /** Only what the hero does not already say: English level, certification, award. */
+    /** Years arrive pre-formatted (e.g. "3+"), like `lede`. */
+    experience: { label: string; value: (years: string) => string };
     credentials: Record<CredentialId, Fact>;
   };
   describeSite: (v: { role: string; stack: string[]; city: string; openTo: string }) => string;

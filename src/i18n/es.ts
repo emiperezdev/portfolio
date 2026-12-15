@@ -34,12 +34,11 @@ export const es: Dictionary = {
     lede: (years) =>
       `${years} años de experiencia, desde dashboards financieros en tiempo real para bancos y casas de bolsa hasta Promolu, el SaaS que construí y vendo yo solo.`,
     openTo: "Disponible para roles remotos o híbridos",
-    about:
-      "Me hago cargo de cada función de principio a fin, de la base de datos al cliente. Así construí y opero Promolu y Zaperia yo solo.",
+    experience: { label: "Experiencia", value: (years) => `${years} años` },
     credentials: {
       english: { label: "Inglés", value: "C1" },
       certification: { label: "Certificación", value: "AWS Certified Cloud Practitioner" },
-      award: { label: "Reconocimiento", value: "World Educational Robotics 2019", sub: "1.º nacional · 3.º Inglaterra · 7.º China" },
+      award: { label: "Reconocimiento", value: "WER 2019", sub: "1.º nacional · 3.º Inglaterra · 7.º China" },
     },
   },
   describeSite: ({ role, stack, city, openTo }) => `${role} (${stack.join(", ")}) en ${city}. ${openTo}.`,

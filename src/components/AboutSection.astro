@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import { ArrowUpRight, Award, Languages, Trophy } from "lucide-react";
+import { ArrowUpRight, Award, Briefcase, Languages, Trophy } from "lucide-react";
 import type { Content } from "@/data/content";
 import { externalLink } from "@/lib/links";
 import { SECTION } from "@/lib/sections";
@@ -10,10 +10,11 @@ interface Props {
   content: Content;
 }
 const { content: { profile, ui } } = Astro.props;
-const { credentials: facts, credentialLinks } = profile;
+const { facts, factLinks } = profile;
 
-// Display order and icon per credential; keyed by id so reordering the dictionary can't swap icons.
-const credentials = [
+// Display order and icon per fact; keyed by id so reordering the dictionary can't swap icons.
+const factList = [
+  { id: "experience", Icon: Briefcase },
   { id: "english", Icon: Languages },
   { id: "certification", Icon: Award },
   { id: "award", Icon: Trophy },
@@ -29,19 +30,16 @@ const credentials = [
       class="size-36 rounded-2xl object-cover ring-1 ring-border md:size-[200px]"
     />
     <div class="flex min-w-0 flex-col gap-8" style="--i:1">
-      <div class="flex flex-col gap-5">
-        <div>
-          <p class="font-display text-3xl font-bold leading-tight tracking-tight">{profile.name}</p>
-          <p class="mt-1.5 font-mono text-[13px] uppercase tracking-[0.14em] text-primary">{profile.role}</p>
-        </div>
-        <p class="max-w-[58ch] text-pretty text-xl leading-relaxed">{profile.about}</p>
+      <div>
+        <p class="font-display text-3xl font-bold leading-tight tracking-tight">{profile.name}</p>
+        <p class="mt-1.5 font-mono text-[13px] uppercase tracking-[0.14em] text-primary">{profile.role}</p>
       </div>
-      <dl class="stagger grid divide-y border-y sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-        {credentials.map(({ id, Icon }, i) => {
+      <dl class="stagger grid divide-y border-y lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+        {factList.map(({ id, Icon }, i) => {
           const { label, value, sub } = facts[id];
-          const href = credentialLinks[id];
+          const href = factLinks[id];
           return (
-            <div style={`--i:${i + 1}`} class:list={["relative py-5 sm:px-6 sm:first:pl-0 sm:last:pr-0", href && "group/cred transition-colors hover:bg-muted/50"]}>
+            <div style={`--i:${i + 1}`} class:list={["relative py-5 lg:px-5 lg:first:pl-0 lg:last:pr-0", href && "group/cred transition-colors hover:bg-muted/50"]}>
               <dt class="flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.14em] text-muted-foreground">
                 <Icon className="size-4 text-primary" aria-hidden="true" />
                 {label}
