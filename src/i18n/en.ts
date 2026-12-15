@@ -32,7 +32,7 @@ export const en: Dictionary = {
     heroTitle: "I build full products.",
     heroStack: "TypeScript, React, Node.js & Python.",
     lede: (years) =>
-      `${years} years of experience, from real-time financial dashboards for banks and brokers to Promolu, the SaaS I built and sell on my own.`,
+      `${years} years of working experience. Real-time dashboards for banks and brokers. A SaaS with paying customers in LatAm and the US.`,
     openTo: "Open to remote or hybrid roles",
     experience: { label: "Experience", value: (years) => `${years} years` },
     credentials: {

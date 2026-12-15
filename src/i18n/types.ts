@@ -60,7 +60,7 @@ export interface Dictionary {
     /** `years` arrives pre-formatted (e.g. "3+") so every place that shows it stays consistent. */
     lede: (years: string) => string;
     openTo: string;
-    /** Years arrive pre-formatted (e.g. "3+"), like `lede`. */
+    /** Years arrive pre-formatted (e.g. "3+") so every place that shows them stays consistent. */
     experience: { label: string; value: (years: string) => string };
     credentials: Record<CredentialId, Fact>;
   };

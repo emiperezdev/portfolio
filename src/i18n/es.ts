@@ -32,7 +32,7 @@ export const es: Dictionary = {
     heroTitle: "Construyo productos completos.",
     heroStack: "TypeScript, React, Node.js y Python.",
     lede: (years) =>
-      `${years} años de experiencia, desde dashboards financieros en tiempo real para bancos y casas de bolsa hasta Promolu, el SaaS que construí y vendo yo solo.`,
+      `${years} años de experiencia laboral. Dashboards en tiempo real para bancos y casas de bolsa. Un SaaS con clientes que pagan en LatAm y EE. UU.`,
     openTo: "Disponible para roles remotos o híbridos",
     experience: { label: "Experiencia", value: (years) => `${years} años` },
     credentials: {
