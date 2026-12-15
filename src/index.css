@@ -7,9 +7,6 @@
   --background: #f7f7f5;
   --foreground: #16181d;
   --card: #ffffff;
-  --card-foreground: #16181d;
-  --popover: #ffffff;
-  --popover-foreground: #16181d;
   --primary: #1f4fd8;
   --primary-foreground: #ffffff;
   --secondary: #f2f2ee;
@@ -32,9 +29,6 @@
   --background: #0e1014;
   --foreground: #eef0f4;
   --card: #161921;
-  --card-foreground: #eef0f4;
-  --popover: #161921;
-  --popover-foreground: #eef0f4;
   --primary: #7b9bff;
   --primary-foreground: #0b1022;
   --secondary: #1f232d;
@@ -63,9 +57,6 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
@@ -103,6 +94,43 @@
 }
 
 @keyframes menu-in { from { opacity: 0; transform: translateY(-8px); } }
+
+/* Tinted stage behind a project's screenshots; --brand is set per card */
+@utility brand-stage {
+  background:
+    radial-gradient(120% 90% at 15% 0%, color-mix(in srgb, var(--brand) 34%, transparent), transparent 60%),
+    linear-gradient(135deg, color-mix(in srgb, var(--brand) 16%, var(--background)), color-mix(in srgb, var(--brand) 5%, var(--background)));
+}
+
+/* Experience timeline. State comes from data-active (set in scripts/timeline.ts as the line reaches each entry). */
+[data-timeline-item] { transition: opacity 0.5s ease; }
+[data-timeline-content] { transition: transform 0.5s ease; }
+.js [data-timeline-item]:not([data-active]) { opacity: 0.4; }
+/* Centered layout (md+): entries slide in from their own side as they light up */
+@media (min-width: 768px) {
+  .js [data-timeline-item][data-side="left"]:not([data-active]) [data-timeline-content] { transform: translateX(-16px); }
+  .js [data-timeline-item][data-side="right"]:not([data-active]) [data-timeline-content] { transform: translateX(16px); }
+}
+[data-timeline-dot] { transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s; }
+[data-timeline-item][data-active] [data-timeline-dot] {
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+[data-timeline-item][data-current][data-active] [data-timeline-dot]::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  border: 2px solid var(--primary);
+  animation: timeline-ping 2s ease-out infinite;
+}
+@keyframes timeline-ping { from { transform: scale(1); opacity: 0.8; } to { transform: scale(2.6); opacity: 0; } }
+
+/* Heading shared by every section title and the closing CTA */
+@utility section-title {
+  @apply font-display text-[32px] font-bold leading-tight tracking-tight md:text-[40px];
+}
 
 /* Scroll reveal (progressive: only hidden when JS is available) */
 .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1); transition-delay: var(--d, 0s); }

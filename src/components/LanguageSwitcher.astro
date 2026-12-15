@@ -7,14 +7,14 @@ interface Props {
   label: string;
 }
 const { current, label } = Astro.props;
-const others = LOCALES.filter((l) => l !== current);
 ---
-{others.map((l) => (
+<!-- Shows only the language you can switch to (e.g. "ES" while reading English). -->
+{LOCALES.filter((l) => l !== current).map((l) => (
   <a
     href={getRelativeLocaleUrl(l)}
     hreflang={l}
     lang={l}
     aria-label={`${label}: ${LOCALE_META[l].label}`}
-    class="rounded-md px-2.5 py-2 text-sm font-semibold uppercase text-muted-foreground hover:text-foreground"
+    class="rounded-full px-2.5 py-2 text-sm font-semibold uppercase text-muted-foreground transition-colors hover:bg-border hover:text-foreground"
   >{l}</a>
 ))}

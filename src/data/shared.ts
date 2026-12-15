@@ -1,9 +1,12 @@
 import type { ImageMetadata } from "astro";
 import type { ProjectId, SkillId, WorkId } from "@/i18n/types";
 import photo from "../assets/emiliano.jpg";
-import calzadomiaShot from "../assets/projects/calzadomia.png";
-import promoluShot from "../assets/projects/promolu.png";
-import zaperiaShot from "../assets/projects/zaperia.png";
+import calzadomiaDesktop from "../assets/projects/calzadomia-desktop.jpg";
+import calzadomiaMobile from "../assets/projects/calzadomia-mobile.jpg";
+import promoluDesktop from "../assets/projects/promolu-desktop.jpg";
+import promoluMobile from "../assets/projects/promolu-mobile.jpg";
+import zaperiaDesktop from "../assets/projects/zaperia-desktop.jpg";
+import zaperiaMobile from "../assets/projects/zaperia-mobile.jpg";
 
 /** Language-independent data. Anything a visitor reads in prose lives in src/i18n. */
 export const identity = {
@@ -18,32 +21,43 @@ export const identity = {
   stack: ["TypeScript", "React", "Node.js", "Python", "AWS"],
 };
 
-export const projectsBase: { id: ProjectId; name: string; image: ImageMetadata; stack: string[]; url: string }[] = [
+interface Shots {
+  desktop: ImageMetadata;
+  mobile: ImageMetadata;
+}
+
+export const projectsBase: { id: ProjectId; name: string; shots: Shots; brand: string; stack: string[]; url: string }[] = [
   {
     id: "promolu",
     name: "Promolu",
-    image: promoluShot,
+    shots: { desktop: promoluDesktop, mobile: promoluMobile },
+    /** Tints the card background behind the screenshots. */
+    brand: "#7c3aed",
     stack: ["TypeScript", "Next.js", "React", "Fastify", "PostgreSQL", "Drizzle ORM", "Stripe", "Apple Wallet", "Google Wallet", "Cloudflare", "Railway"],
     url: "https://promolu.com",
   },
   {
     id: "zaperia",
     name: "Zaperia",
-    image: zaperiaShot,
+    shots: { desktop: zaperiaDesktop, mobile: zaperiaMobile },
+    /** Tints the card background behind the screenshots. */
+    brand: "#2f8de0",
     stack: ["TypeScript", "Next.js", "React", "Fastify", "PostgreSQL + RLS", "Drizzle ORM", "Cloudflare", "Railway"],
     url: "https://zaperia.com",
   },
   {
     id: "calzadomia",
     name: "Calzado Mía",
-    image: calzadomiaShot,
+    shots: { desktop: calzadomiaDesktop, mobile: calzadomiaMobile },
+    /** Tints the card background behind the screenshots. */
+    brand: "#e11d5a",
     stack: ["Astro", "shadcn/ui", "Cloudflare"],
     url: "https://calzadomia.com",
   },
 ];
 
-export const worksBase: { id: WorkId; company: string }[] = [
-  { id: "cbqa", company: "CBQA" },
+export const worksBase: { id: WorkId; company: string; current?: boolean }[] = [
+  { id: "cbqa", company: "CBQA", current: true },
   { id: "financial-solutions", company: "Financial Solutions" },
   { id: "imprenta-abc", company: "Imprenta ABC" },
 ];

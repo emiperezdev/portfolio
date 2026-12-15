@@ -1,19 +1,36 @@
 ---
 import type { Content } from "@/data/content";
 import { SECTION } from "@/lib/sections";
+import { techIcons } from "@/lib/tech-icons";
 import Section from "./Section.astro";
 
 interface Props {
   content: Content;
 }
 const { content: { skills, ui } } = Astro.props;
+
+// Fail the build (not the page) if a skill is added without a logo.
+const missing = skills.flatMap((g) => g.items).filter((name) => !techIcons[name]);
+if (missing.length) throw new Error(`Add an icon in src/lib/tech-icons.ts for: ${missing.join(", ")}`);
 ---
 <Section id={SECTION.skills} title={ui.skillsTitle}>
-  <div class="reveal grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-    {skills.map((s) => (
-      <div class="flex flex-col gap-2 rounded-2xl border bg-card p-5.5">
-        <h3 class="text-[15px] font-semibold">{s.group}</h3>
-        <p class="text-sm leading-[1.7] text-muted-foreground">{s.items.join(", ")}</p>
+  <div class="divide-y border-y">
+    {skills.map((s, i) => (
+      <div class="reveal grid gap-4 py-7 md:grid-cols-[190px_1fr] md:gap-10" style={`--d:${i * 0.06}s`}>
+        <h3 class="pt-2 font-mono text-[13px] font-medium uppercase tracking-[0.14em] text-muted-foreground">{s.group}</h3>
+        <ul class="flex flex-wrap gap-2.5">
+          {s.items.map((name) => {
+            const Icon = techIcons[name];
+            return (
+              <li class="group/skill flex items-center gap-2.5 rounded-full border bg-card py-2 pl-3.5 pr-4 text-[15px] font-medium transition duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-sm">
+                <span aria-hidden="true" class="flex text-muted-foreground transition-colors group-hover/skill:text-primary">
+                  <Icon className="size-[18px]" />
+                </span>
+                {name}
+              </li>
+            );
+          })}
+        </ul>
       </div>
     ))}
   </div>

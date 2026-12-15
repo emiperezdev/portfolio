@@ -19,16 +19,21 @@ const links = [
   { href: `#${SECTION.skills}`, label: ui.nav.skills },
 ];
 ---
-<!-- One row that takes only the height its content needs; controls shrink/hide per breakpoint instead of wrapping. -->
-<nav class="flex items-center justify-between gap-3 py-4 md:py-7" aria-label={ui.nav.label}>
-  <a href={`#${SECTION.top}`} class="shrink-0 font-display text-lg font-bold">{profile.shortName}</a>
-  <div class="flex min-w-0 items-center gap-1">
-    {links.map((l) => (
-      <a href={l.href} class="hidden px-3 py-2.5 text-sm text-muted-foreground hover:text-foreground md:block">{l.label}</a>
-    ))}
-    <LanguageSwitcher current={locale} label={ui.switchLanguage} />
-    <ThemeToggle label={ui.toggleTheme} />
-    <a href={profile.cv} {...externalLink} class={navCta}>{ui.downloadCv}</a>
-    <MobileMenu links={links} content={content} />
-  </div>
-</nav>
+<!-- Floating pill: full width on mobile, only as wide as its content from md up. -->
+<div class="pointer-events-none fixed inset-x-0 top-4 z-20 flex justify-center px-4">
+  <nav
+    class="pointer-events-auto flex w-full items-center justify-between gap-2 rounded-full border bg-background/80 py-1.5 pl-5 pr-1.5 shadow-sm backdrop-blur-md md:w-auto"
+    aria-label={ui.nav.label}
+  >
+    <a href={`#${SECTION.top}`} class="mr-2 shrink-0 font-display text-[17px] font-bold">{profile.shortName}</a>
+    <div class="flex items-center gap-0.5">
+      {links.map((l) => (
+        <a href={l.href} class="hidden rounded-full px-3.5 py-2 text-sm text-muted-foreground transition-colors hover:bg-border hover:text-foreground md:block">{l.label}</a>
+      ))}
+      <LanguageSwitcher current={locale} label={ui.switchLanguage} />
+      <ThemeToggle label={ui.toggleTheme} />
+      <a href={profile.cv} {...externalLink} class={navCta}>{ui.downloadCv}</a>
+      <MobileMenu links={links} content={content} />
+    </div>
+  </nav>
+</div>

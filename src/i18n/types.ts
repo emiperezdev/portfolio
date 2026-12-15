@@ -1,5 +1,6 @@
 export type ProjectId = "promolu" | "zaperia" | "calzadomia";
 export type WorkId = "cbqa" | "financial-solutions" | "imprenta-abc";
+export type CredentialId = "english" | "certification" | "award";
 export type SkillId = "languages" | "frontend" | "backend" | "data" | "cloud";
 
 export interface Fact {
@@ -30,18 +31,20 @@ export interface Dictionary {
     emailMe: string;
     toggleTheme: string;
     switchLanguage: string;
-    atAGlance: string;
     projects: {
       title: string;
       subtitle: string;
       problem: string;
       solution: string;
       role: string;
+      stack: string;
+      caseStudy: string;
       visit: (host: string) => string;
       open: (host: string) => string;
       screenshotAlt: (name: string) => string;
       stackLabel: (name: string) => string;
     };
+    aboutTitle: string;
     experienceTitle: string;
     skillsTitle: string;
     contactTitle: string;
@@ -51,10 +54,13 @@ export interface Dictionary {
     city: string;
     remote: string;
     heroTitle: string;
+    heroStack: string;
     /** `years` arrives pre-formatted (e.g. "3+") so every place that shows it stays consistent. */
     lede: (years: string) => string;
     openTo: string;
-    facts: (v: { years: string; stack: string[]; location: string }) => Fact[];
+    about: string;
+    /** Only what the hero does not already say: English level, certification, award. */
+    credentials: Record<CredentialId, Fact>;
   };
   describeSite: (v: { role: string; stack: string[]; city: string; openTo: string }) => string;
   projects: Record<ProjectId, ProjectCopy>;

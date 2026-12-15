@@ -1,61 +1,88 @@
 ---
 import { Image } from "astro:assets";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import type { Content, Project } from "@/data/content";
 import { externalLink } from "@/lib/links";
 
 interface Props {
   project: Project;
   ui: Content["ui"]["projects"];
-  /** Spans both grid columns, with the screenshot beside the text. */
+  /** Spans both grid columns, with the screenshots beside the text. */
   wide?: boolean;
   delay?: number;
 }
 const { project: p, ui, wide = false, delay = 0 } = Astro.props;
 const host = new URL(p.url).hostname;
+
+// Only the headline technologies are shown up-front; the full list lives in the case study.
+const PREVIEW_COUNT = 5;
+const preview = p.stack.slice(0, PREVIEW_COUNT);
+const hidden = p.stack.length - preview.length;
+
 const details = [
   [ui.problem, p.problem],
   [ui.solution, p.solution],
   [ui.role, p.role],
+  [ui.stack, p.stack.join(", ")],
 ];
+const chip = "rounded-md bg-secondary px-2.5 py-1 text-[13px] text-secondary-foreground";
 ---
 <article
-  class:list={["reveal surface flex flex-col overflow-hidden", wide && "md:col-span-2 md:grid md:grid-cols-[1.35fr_1fr]"]}
-  style={`--d:${delay}s`}
+  class:list={["reveal surface group flex flex-col overflow-hidden", wide && "md:col-span-2 md:grid md:grid-cols-[1.2fr_1fr]"]}
+  style={`--d:${delay}s; --brand:${p.brand}`}
 >
+  <!-- Stage: a browser window with a phone in front, over a background tinted with the project's color. -->
   <a
     href={p.url}
     {...externalLink}
     aria-label={ui.open(host)}
-    class:list={["group relative block aspect-video overflow-hidden border-b bg-muted", wide && "md:aspect-auto md:min-h-full md:border-b-0 md:border-r"]}
+    class:list={["brand-stage relative block aspect-[16/10] overflow-hidden", wide && "md:aspect-auto md:min-h-[320px]"]}
   >
-    <Image
-      src={p.image}
-      alt={ui.screenshotAlt(p.name)}
-      widths={[640, 960, 1280]}
-      sizes="(min-width: 1180px) 650px, 100vw"
-      class="size-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
-    />
+    <div class="absolute left-[8%] top-[11%] w-[76%] overflow-hidden rounded-xl border bg-card shadow-[0_28px_60px_-14px_rgb(0_0_0/0.4)] transition-transform duration-500 group-hover:-translate-y-1.5">
+      <div class="flex h-7 items-center gap-1.5 border-b bg-secondary px-3" aria-hidden="true">
+        <span class="size-2 rounded-full bg-[#ff5f57]"></span>
+        <span class="size-2 rounded-full bg-[#febc2e]"></span>
+        <span class="size-2 rounded-full bg-[#28c840]"></span>
+        <span class="ml-3 min-w-0 flex-1 truncate rounded bg-background px-2 py-0.5 text-[10px] text-muted-foreground">{host}</span>
+      </div>
+      <Image
+        src={p.shots.desktop}
+        alt={ui.screenshotAlt(p.name)}
+        widths={[480, 800, 1100]}
+        sizes="(min-width: 768px) 40vw, 80vw"
+        class="block h-auto w-full"
+      />
+    </div>
+    <div class="absolute -bottom-[7%] right-[6%] w-[22%] overflow-hidden rounded-[18px] border-[3px] border-neutral-900 bg-card shadow-[0_24px_48px_-10px_rgb(0_0_0/0.5)] ring-1 ring-white/10 transition-transform duration-500 group-hover:-translate-y-2.5">
+      <Image src={p.shots.mobile} alt="" widths={[160, 320]} sizes="130px" class="block h-auto w-full" />
+    </div>
   </a>
 
-  <div class="flex flex-col gap-3.5 p-7">
-    <div class="flex flex-wrap items-baseline justify-between gap-3">
-      <h3 class="text-[28px] font-bold leading-tight">{p.name}</h3>
+  <div class="flex flex-1 flex-col gap-4 p-6 md:p-7">
+    <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+      <h3 class="text-[26px] font-bold leading-tight">{p.name}</h3>
       <span class="rounded-full bg-success-bg px-2.5 py-1 text-[13px] font-semibold text-success">{p.badge}</span>
     </div>
-    <p class="text-base leading-relaxed text-muted-foreground">{p.description}</p>
-
-    <dl class="grid gap-2.5 text-sm leading-relaxed">
-      {details.map(([term, text]) => (
-        <div><dt class="inline font-semibold">{term} · </dt><dd class="inline text-muted-foreground">{text}</dd></div>
-      ))}
-    </dl>
+    <p class="text-[15px] leading-relaxed text-muted-foreground">{p.description}</p>
 
     <ul class="flex flex-wrap gap-1.5" aria-label={ui.stackLabel(p.name)}>
-      {p.stack.map((s) => <li class="rounded-md bg-secondary px-2.5 py-1 text-[13px] text-secondary-foreground">{s}</li>)}
+      {preview.map((s) => <li class={chip}>{s}</li>)}
+      {hidden > 0 && <li class={`${chip} text-muted-foreground`}>+{hidden}</li>}
     </ul>
 
-    <a href={p.url} {...externalLink} class="mt-auto inline-flex w-fit items-center gap-1.5 pt-1 text-[15px] font-semibold text-primary hover:underline">
+    <details class="group/study border-t pt-4">
+      <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-semibold [&::-webkit-details-marker]:hidden">
+        {ui.caseStudy}
+        <ChevronDown className="size-4 transition-transform group-open/study:rotate-180" aria-hidden="true" />
+      </summary>
+      <dl class="mt-3 flex flex-col gap-3 text-sm leading-relaxed">
+        {details.map(([term, text]) => (
+          <div><dt class="font-semibold">{term}</dt><dd class="text-muted-foreground">{text}</dd></div>
+        ))}
+      </dl>
+    </details>
+
+    <a href={p.url} {...externalLink} class="mt-auto inline-flex w-fit items-center gap-1.5 text-[15px] font-semibold text-primary hover:underline">
       {ui.visit(host)} <ArrowUpRight className="size-4" aria-hidden="true" />
     </a>
   </div>

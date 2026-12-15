@@ -1,17 +1,19 @@
 import type { ImageMetadata } from "astro";
 import type { Locale } from "@/i18n/config";
 import { dictionaries } from "@/i18n/dictionaries";
-import type { Dictionary, Fact, ProjectCopy } from "@/i18n/types";
+import type { CredentialId, Dictionary, Fact, ProjectCopy } from "@/i18n/types";
 import { identity, projectsBase, skillsBase, worksBase } from "./shared";
 
 export interface Project extends ProjectCopy {
   name: string;
-  image: ImageMetadata;
+  shots: { desktop: ImageMetadata; mobile: ImageMetadata };
+  brand: string;
   stack: string[];
   url: string;
 }
 
 interface Work {
+  current: boolean;
   date: string;
   title: string;
   company: string;
@@ -35,9 +37,11 @@ export interface Content {
     role: string;
     location: string;
     heroTitle: string;
+    heroStack: string;
     lede: string;
     openTo: string;
-    facts: Fact[];
+    about: string;
+    credentials: Record<CredentialId, Fact>;
   };
   projects: Project[];
   works: Work[];
@@ -64,12 +68,14 @@ export function getContent(locale: Locale): Content {
       role,
       location,
       heroTitle: d.profile.heroTitle,
+      heroStack: d.profile.heroStack,
       lede: d.profile.lede(years),
       openTo,
-      facts: d.profile.facts({ years, stack, location }),
+      about: d.profile.about,
+      credentials: d.profile.credentials,
     },
     projects: projectsBase.map(({ id, ...base }) => ({ ...base, ...d.projects[id] })),
-    works: worksBase.map(({ id, company }) => ({ company, ...d.works[id] })),
+    works: worksBase.map(({ id, company, current = false }) => ({ company, current, ...d.works[id] })),
     skills: skillsBase.map(({ id, items }) => ({ group: d.skills[id], items })),
   };
 }

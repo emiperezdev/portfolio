@@ -13,7 +13,8 @@ const { content: { projects, ui } } = Astro.props;
 const lastIsAlone = projects.length % 2 === 1;
 ---
 <Section id={SECTION.projects} title={ui.projects.title} subtitle={ui.projects.subtitle}>
-  <div class="grid gap-6 md:grid-cols-2">
+  <!-- items-start: opening one case study must not stretch its neighbor. -->
+  <div class="grid items-start gap-6 md:grid-cols-2">
     {projects.map((project, i) => (
       <ProjectCard project={project} ui={ui.projects} delay={i * 0.05} wide={lastIsAlone && i === projects.length - 1} />
     ))}

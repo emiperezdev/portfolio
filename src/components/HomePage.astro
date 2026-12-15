@@ -2,6 +2,7 @@
 import { getContent } from "@/data/content";
 import type { Locale } from "@/i18n/config";
 import Layout from "@/layouts/Layout.astro";
+import AboutSection from "./AboutSection.astro";
 import ContactCta from "./ContactCta.astro";
 import ExperienceSection from "./ExperienceSection.astro";
 import Hero from "./Hero.astro";
@@ -18,6 +19,7 @@ const content = getContent(Astro.props.locale);
   <div class="mx-auto max-w-[1180px] px-5 md:px-10">
     <SiteNav content={content} />
     <Hero content={content} />
+    <AboutSection content={content} />
     <ProjectsSection content={content} />
     <ExperienceSection content={content} />
     <SkillsSection content={content} />

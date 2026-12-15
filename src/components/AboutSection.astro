@@ -1,0 +1,50 @@
+---
+import { Image } from "astro:assets";
+import { Award, Languages, Trophy } from "lucide-react";
+import type { Content } from "@/data/content";
+import { SECTION } from "@/lib/sections";
+import Section from "./Section.astro";
+
+interface Props {
+  content: Content;
+}
+const { content: { profile, ui } } = Astro.props;
+
+// Display order and icon per credential; keyed by id so reordering the dictionary can't swap icons.
+const credentials = [
+  { id: "english", Icon: Languages },
+  { id: "certification", Icon: Award },
+  { id: "award", Icon: Trophy },
+] as const;
+---
+<Section id={SECTION.about} title={ui.aboutTitle}>
+  <div class="reveal surface grid gap-8 p-6 md:grid-cols-[auto_1fr] md:gap-10 md:p-10">
+    <Image src={profile.photo} alt={profile.name} width={320} height={320} class="size-36 rounded-3xl object-cover md:size-40" />
+    <div class="flex min-w-0 flex-col gap-6">
+      <div class="flex flex-col gap-4">
+        <div>
+          <p class="font-display text-2xl font-bold leading-tight">{profile.name}</p>
+          <p class="text-muted-foreground">{profile.role}</p>
+        </div>
+        <p class="max-w-[62ch] text-pretty text-lg leading-relaxed">{profile.about}</p>
+      </div>
+      <dl class="grid gap-5 border-t pt-6 sm:grid-cols-3">
+        {credentials.map(({ id, Icon }) => {
+          const c = profile.credentials[id];
+          return (
+            <div class="flex items-start gap-3">
+              <Icon className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
+              <div>
+                <dt class="text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">{c.label}</dt>
+                <dd class="mt-1 font-semibold leading-snug">
+                  {c.value}
+                  {c.sub && <span class="block text-sm font-normal text-muted-foreground">{c.sub}</span>}
+                </dd>
+              </div>
+            </div>
+          );
+        })}
+      </dl>
+    </div>
+  </div>
+</Section>
