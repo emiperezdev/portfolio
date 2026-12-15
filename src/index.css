@@ -87,6 +87,8 @@
 @layer base {
   * { @apply border-border outline-ring/50; }
   html { scroll-behavior: smooth; }
+  /* Full-screen menu (<dialog>): lock page scroll while it is open */
+  html:has(dialog[open]) { overflow: hidden; }
   body {
     @apply bg-background text-foreground font-sans antialiased;
     transition: background-color .25s, color .25s;
@@ -99,6 +101,8 @@
 @utility surface {
   @apply rounded-[20px] border bg-card;
 }
+
+@keyframes menu-in { from { opacity: 0; transform: translateY(-8px); } }
 
 /* Scroll reveal (progressive: only hidden when JS is available) */
 .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1); transition-delay: var(--d, 0s); }

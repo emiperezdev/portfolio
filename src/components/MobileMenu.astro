@@ -1,0 +1,66 @@
+---
+import { Menu, X } from "lucide-react";
+import type { Content } from "@/data/content";
+import { ctaInk, ctaOutline, iconButton } from "@/lib/button-styles";
+import { externalLink } from "@/lib/links";
+
+interface Props {
+  links: { href: string; label: string }[];
+  content: Content;
+}
+const { links, content: { ui, profile } } = Astro.props;
+---
+<button
+  id="menu-open"
+  type="button"
+  aria-label={ui.nav.openMenu}
+  aria-haspopup="dialog"
+  aria-controls="site-menu"
+  aria-expanded="false"
+  class={`${iconButton} md:hidden`}
+><Menu /></button>
+
+<!-- Native modal <dialog>: traps focus, closes on Esc, and restores focus to the button. -->
+<dialog
+  id="site-menu"
+  aria-label={ui.nav.label}
+  class="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto border-0 bg-background p-0 text-foreground open:animate-[menu-in_.2s_ease-out]"
+>
+  <div class="mx-auto flex min-h-full max-w-[1180px] flex-col px-5">
+    <div class="flex items-center justify-between py-5">
+      <span class="font-display text-lg font-bold">{profile.shortName}</span>
+      <button id="menu-close" type="button" aria-label={ui.nav.closeMenu} class={iconButton}><X /></button>
+    </div>
+    <nav class="flex flex-1 flex-col justify-center gap-1 py-8" aria-label={ui.nav.label}>
+      {links.map((l) => (
+        <a href={l.href} class="font-display text-4xl font-bold tracking-tight py-3 hover:text-primary">{l.label}</a>
+      ))}
+    </nav>
+    <div class="flex flex-col gap-3 pb-10">
+      <a href={profile.cv} {...externalLink} class={ctaInk}>{ui.downloadCv}</a>
+      <a href={`mailto:${profile.email}`} class={ctaOutline}>{profile.email}</a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById("site-menu") as HTMLDialogElement | null;
+  const openButton = document.getElementById("menu-open");
+
+  if (dialog && openButton) {
+    openButton.addEventListener("click", () => {
+      dialog.showModal();
+      openButton.setAttribute("aria-expanded", "true");
+    });
+    document.getElementById("menu-close")?.addEventListener("click", () => dialog.close());
+    // Picking any destination (section, CV, email) dismisses the menu.
+    dialog.addEventListener("click", (e) => {
+      if ((e.target as HTMLElement).closest("a")) dialog.close();
+    });
+    dialog.addEventListener("close", () => openButton.setAttribute("aria-expanded", "false"));
+    // Same breakpoint as Tailwind's `md`: the inline links take over, so don't leave the page locked.
+    matchMedia("(min-width: 768px)").addEventListener("change", (e) => {
+      if (e.matches) dialog.close();
+    });
+  }
+</script>

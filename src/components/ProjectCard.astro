@@ -1,21 +1,22 @@
 ---
 import { Image } from "astro:assets";
 import { ArrowUpRight } from "lucide-react";
-import type { Project } from "@/data/content";
+import type { Content, Project } from "@/data/content";
 import { externalLink } from "@/lib/links";
 
 interface Props {
   project: Project;
+  ui: Content["ui"]["projects"];
   /** Spans both grid columns, with the screenshot beside the text. */
   wide?: boolean;
   delay?: number;
 }
-const { project: p, wide = false, delay = 0 } = Astro.props;
+const { project: p, ui, wide = false, delay = 0 } = Astro.props;
 const host = new URL(p.url).hostname;
 const details = [
-  ["Problem", p.problem],
-  ["Solution", p.solution],
-  ["My role", p.role],
+  [ui.problem, p.problem],
+  [ui.solution, p.solution],
+  [ui.role, p.role],
 ];
 ---
 <article
@@ -25,12 +26,12 @@ const details = [
   <a
     href={p.url}
     {...externalLink}
-    aria-label={`Open ${host}`}
+    aria-label={ui.open(host)}
     class:list={["group relative block aspect-video overflow-hidden border-b bg-muted", wide && "md:aspect-auto md:min-h-full md:border-b-0 md:border-r"]}
   >
     <Image
       src={p.image}
-      alt={`${p.name} website screenshot`}
+      alt={ui.screenshotAlt(p.name)}
       widths={[640, 960, 1280]}
       sizes="(min-width: 1180px) 650px, 100vw"
       class="size-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
@@ -50,12 +51,12 @@ const details = [
       ))}
     </dl>
 
-    <ul class="flex flex-wrap gap-1.5" aria-label={`${p.name} tech stack`}>
+    <ul class="flex flex-wrap gap-1.5" aria-label={ui.stackLabel(p.name)}>
       {p.stack.map((s) => <li class="rounded-md bg-secondary px-2.5 py-1 text-[13px] text-secondary-foreground">{s}</li>)}
     </ul>
 
     <a href={p.url} {...externalLink} class="mt-auto inline-flex w-fit items-center gap-1.5 pt-1 text-[15px] font-semibold text-primary hover:underline">
-      Visit {host} <ArrowUpRight className="size-4" aria-hidden="true" />
+      {ui.visit(host)} <ArrowUpRight className="size-4" aria-hidden="true" />
     </a>
   </div>
 </article>

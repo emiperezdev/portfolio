@@ -1,8 +1,13 @@
 ---
 import { Moon, Sun } from "lucide-react";
-import { themeToggleButton } from "@/lib/button-styles";
+import { iconButton } from "@/lib/button-styles";
+
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
 ---
-<button id="theme-toggle" type="button" aria-label="Toggle dark mode" class={themeToggleButton}>
+<button id="theme-toggle" type="button" aria-label={label} class={iconButton}>
   <Sun className="hidden dark:block" />
   <Moon className="dark:hidden" />
 </button>

@@ -1,22 +1,34 @@
 ---
-import { profile } from "@/data/content";
+import type { Content } from "@/data/content";
 import { navCta } from "@/lib/button-styles";
 import { externalLink } from "@/lib/links";
+import { SECTION } from "@/lib/sections";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+import MobileMenu from "./MobileMenu.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 
+interface Props {
+  content: Content;
+}
+const { content } = Astro.props;
+const { locale, ui, profile } = content;
+
 const links = [
-  { href: "#projects", label: "Projects" },
-  { href: "#experience", label: "Experience" },
-  { href: "#skills", label: "Skills" },
+  { href: `#${SECTION.projects}`, label: ui.nav.projects },
+  { href: `#${SECTION.experience}`, label: ui.nav.experience },
+  { href: `#${SECTION.skills}`, label: ui.nav.skills },
 ];
 ---
-<nav class="flex flex-wrap items-center justify-between gap-4 py-7" aria-label="Main">
-  <a href="#top" class="font-display text-lg font-bold">Emiliano Pérez</a>
-  <div class="flex items-center gap-1.5">
+<!-- One row that takes only the height its content needs; controls shrink/hide per breakpoint instead of wrapping. -->
+<nav class="flex items-center justify-between gap-3 py-4 md:py-7" aria-label={ui.nav.label}>
+  <a href={`#${SECTION.top}`} class="shrink-0 font-display text-lg font-bold">{profile.shortName}</a>
+  <div class="flex min-w-0 items-center gap-1">
     {links.map((l) => (
-      <a href={l.href} class="hidden px-3 py-2.5 text-sm text-muted-foreground hover:text-foreground sm:block">{l.label}</a>
+      <a href={l.href} class="hidden px-3 py-2.5 text-sm text-muted-foreground hover:text-foreground md:block">{l.label}</a>
     ))}
-    <ThemeToggle />
-    <a href={profile.cv} {...externalLink} class={navCta}>Download CV</a>
+    <LanguageSwitcher current={locale} label={ui.switchLanguage} />
+    <ThemeToggle label={ui.toggleTheme} />
+    <a href={profile.cv} {...externalLink} class={navCta}>{ui.downloadCv}</a>
+    <MobileMenu links={links} content={content} />
   </div>
 </nav>

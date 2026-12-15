@@ -1,22 +1,29 @@
 ---
 import { Mail } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { profile } from "@/data/content";
+import type { Content } from "@/data/content";
 import { ctaInk, ctaOutline } from "@/lib/button-styles";
 import { externalLink } from "@/lib/links";
+import { SECTION } from "@/lib/sections";
 import AtAGlance from "./AtAGlance.astro";
+
+interface Props {
+  content: Content;
+}
+const { content } = Astro.props;
+const { profile, ui } = content;
 ---
-<header id="top" class="grid items-center gap-12 pb-24 pt-14 lg:grid-cols-[minmax(0,1fr)_380px] lg:pt-[72px]">
+<header id={SECTION.top} class="grid items-center gap-12 pb-24 pt-14 lg:grid-cols-[minmax(0,1fr)_380px] lg:pt-[72px]">
   <div class="flex min-w-0 flex-col gap-6">
     <p class="text-[15px] font-semibold text-primary">{profile.role} · {profile.location}</p>
     <h1 class="font-display text-[40px] font-bold leading-[1.05] tracking-[-0.03em] sm:text-5xl lg:text-[64px]">{profile.heroTitle}</h1>
     <p class="max-w-[620px] text-lg leading-relaxed text-muted-foreground md:text-xl md:leading-relaxed">{profile.lede}</p>
     <div class="flex flex-wrap gap-3">
-      <a href={`mailto:${profile.email}`} class={ctaInk}><Mail /> Email me</a>
+      <a href={`mailto:${profile.email}`} class={ctaInk}><Mail /> {ui.emailMe}</a>
       <a href={profile.linkedin} {...externalLink} class={ctaOutline}><FaLinkedin /> LinkedIn</a>
       <a href={profile.github} {...externalLink} class={ctaOutline}><FaGithub /> GitHub</a>
     </div>
     <p class="text-sm text-muted-foreground">{profile.openTo}</p>
   </div>
-  <AtAGlance />
+  <AtAGlance content={content} />
 </header>

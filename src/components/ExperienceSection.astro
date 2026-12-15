@@ -1,8 +1,14 @@
 ---
-import { works } from "@/data/content";
+import type { Content } from "@/data/content";
+import { SECTION } from "@/lib/sections";
 import Section from "./Section.astro";
+
+interface Props {
+  content: Content;
+}
+const { content: { works, ui } } = Astro.props;
 ---
-<Section id="experience" title="Experience">
+<Section id={SECTION.experience} title={ui.experienceTitle}>
   <div class="reveal surface px-6 py-2 md:px-8">
     {works.map((w) => (
       <div class="flex flex-wrap gap-x-10 gap-y-2 border-b py-6 last:border-b-0">

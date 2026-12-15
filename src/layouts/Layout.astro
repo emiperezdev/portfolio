@@ -1,10 +1,16 @@
 ---
 import BaseHead from "@/components/BaseHead.astro";
+import type { Content } from "@/data/content";
+
+interface Props {
+  content: Pick<Content, "locale" | "site">;
+}
+const { content } = Astro.props;
 ---
 <!doctype html>
-<html lang="en">
+<html lang={content.locale}>
   <head>
-    <BaseHead />
+    <BaseHead locale={content.locale} site={content.site} />
   </head>
   <body>
     <slot />

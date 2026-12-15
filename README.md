@@ -14,12 +14,18 @@ Personal portfolio built with Astro, Tailwind CSS v4 and shadcn/ui. Static outpu
 
 ## Structure
 
-- `src/data/content.ts` — all site content (profile, projects, experience, skills)
-- `src/pages/index.astro` — the page
-- `src/components/` — Astro components; `ui/` holds shadcn/ui components
-- `src/layouts/Layout.astro` — head/SEO, fonts, theme + reveal scripts
-- `public/` — CV (PDF), favicon, robots.txt
+- `src/i18n/` — translated copy (`en.ts`, `es.ts`) typed by `types.ts`; locales are listed in `config.ts`
+- `src/data/shared.ts` — language-independent data (links, stacks, images); `content.ts` merges it with a dictionary via `getContent(locale)`
+- `src/pages/` — `index.astro` (English, `/`) and `es/index.astro` (Spanish, `/es/`); both render `components/HomePage.astro`
+- `src/components/` — Astro components; `ui/` holds the shadcn/ui button
+- `src/lib/` — shared constants and class presets (theme, sections, button styles)
+- `src/scripts/` — client scripts (scroll reveal)
+- `public/` — CV (PDF) and favicon. `robots.txt` is generated from the site URL in `astro.config.mjs`
+
+## Adding a language
+
+Add it to `LOCALES` in `src/i18n/config.ts`, create its dictionary (TypeScript will flag missing keys), register it in `dictionaries.ts`, and add `src/pages/<locale>/index.astro`.
 
 ## Project screenshots
 
-Screenshots live in `src/assets/projects/` and are wired up in `src/data/content.ts`.
+Screenshots live in `src/assets/projects/` and are wired up in `src/data/shared.ts`.

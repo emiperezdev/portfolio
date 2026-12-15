@@ -1,8 +1,14 @@
 ---
-import { skills } from "@/data/content";
+import type { Content } from "@/data/content";
+import { SECTION } from "@/lib/sections";
 import Section from "./Section.astro";
+
+interface Props {
+  content: Content;
+}
+const { content: { skills, ui } } = Astro.props;
 ---
-<Section id="skills" title="Skills">
+<Section id={SECTION.skills} title={ui.skillsTitle}>
   <div class="reveal grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
     {skills.map((s) => (
       <div class="flex flex-col gap-2 rounded-2xl border bg-card p-5.5">
