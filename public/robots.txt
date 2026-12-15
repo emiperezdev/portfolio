@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://portfolio-two-henna-11.vercel.app/sitemap-index.xml

@@ -1,0 +1,16 @@
+---
+import { Download, Mail } from "lucide-react";
+import { profile } from "@/data/content";
+import { ctaLight, ctaLightOutline } from "@/lib/button-styles";
+import { externalLink } from "@/lib/links";
+---
+<footer id="contact" class="reveal mb-16 flex flex-wrap items-center justify-between gap-8 rounded-3xl bg-ink p-8 text-ink-foreground md:p-14">
+  <div class="flex max-w-[620px] flex-col gap-3">
+    <h2 class="font-display text-[32px] font-bold leading-tight tracking-tight md:text-[40px]">Hiring a full stack engineer?</h2>
+    <p class="text-[17px] opacity-75">{profile.openTo}</p>
+  </div>
+  <div class="flex flex-wrap gap-3">
+    <a href={`mailto:${profile.email}`} class={ctaLight}><Mail /> {profile.email}</a>
+    <a href={profile.cv} {...externalLink} class={ctaLightOutline}><Download /> Download CV</a>
+  </div>
+</footer>

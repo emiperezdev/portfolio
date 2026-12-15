@@ -1,0 +1,17 @@
+---
+import { works } from "@/data/content";
+import Section from "./Section.astro";
+---
+<Section id="experience" title="Experience">
+  <div class="reveal surface px-6 py-2 md:px-8">
+    {works.map((w) => (
+      <div class="flex flex-wrap gap-x-10 gap-y-2 border-b py-6 last:border-b-0">
+        <p class="text-sm text-muted-foreground md:basis-[190px]">{w.date}</p>
+        <div class="flex min-w-0 flex-1 basis-[300px] flex-col gap-1.5 md:basis-[520px]">
+          <h3 class="text-lg font-semibold">{w.title} · {w.company}</h3>
+          <p class="text-[15px] leading-relaxed text-muted-foreground">{w.text}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</Section>

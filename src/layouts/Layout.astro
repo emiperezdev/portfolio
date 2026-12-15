@@ -1,68 +1,15 @@
 ---
-import "@fontsource/inter/400.css";
-import "@fontsource/inter/500.css";
-import "@fontsource/inter/600.css";
-import "@fontsource/space-grotesk/500.css";
-import "@fontsource/space-grotesk/700.css";
-import "../index.css";
-
-const title = "Emiliano Pérez Murillo — Full Stack Engineer";
-const description =
-  "Full Stack Engineer (TypeScript, React, Node.js, Python, AWS) based in León, Mexico. Open to remote roles with US companies and nearshore teams.";
-const canonical = new URL(Astro.url.pathname, Astro.site);
+import BaseHead from "@/components/BaseHead.astro";
 ---
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <script is:inline>
-      (function () {
-        var d = document.documentElement;
-        d.classList.add("js");
-        var t = localStorage.getItem("theme");
-        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        d.classList.toggle("dark", t === "dark");
-      })();
-    </script>
+    <BaseHead />
   </head>
   <body>
     <slot />
     <script>
-      // Scroll reveal
-      const io = new IntersectionObserver(
-        (entries) => {
-          for (const e of entries) {
-            if (e.isIntersecting) {
-              e.target.classList.add("in");
-              io.unobserve(e.target);
-            }
-          }
-        },
-        { rootMargin: "0px 0px -60px 0px" },
-      );
-      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
-
-      // Cursor spotlight on cards
-      document.addEventListener("pointermove", (ev) => {
-        const card = (ev.target as Element).closest<HTMLElement>(".spotlight");
-        if (!card) return;
-        const r = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${ev.clientX - r.left}px`);
-        card.style.setProperty("--my", `${ev.clientY - r.top}px`);
-      });
+      import "@/scripts/reveal";
     </script>
   </body>
 </html>

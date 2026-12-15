@@ -1,0 +1,15 @@
+---
+import { projects } from "@/data/content";
+import ProjectCard from "./ProjectCard.astro";
+import Section from "./Section.astro";
+
+// With an odd number of projects the last one spans the full row instead of leaving a gap.
+const lastIsAlone = projects.length % 2 === 1;
+---
+<Section id="projects" title="Projects in production" subtitle="Products I designed, built and launched myself.">
+  <div class="grid gap-6 md:grid-cols-2">
+    {projects.map((project, i) => (
+      <ProjectCard project={project} delay={i * 0.05} wide={lastIsAlone && i === projects.length - 1} />
+    ))}
+  </div>
+</Section>

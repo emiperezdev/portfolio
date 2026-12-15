@@ -1,30 +1,48 @@
+import type { ImageMetadata } from "astro";
 import photo from "../assets/emiliano.jpg";
+import promoluShot from "../assets/projects/promolu.png";
+import zaperiaShot from "../assets/projects/zaperia.png";
+import calzadomiaShot from "../assets/projects/calzadomia.png";
 
 const cv = "/Emiliano_Perez_Murillo_CV.pdf";
+const city = "León, Mexico";
+const location = `${city} (Remote)`;
+const yearsOfExperience = 3;
+const stack = ["TypeScript", "React", "Node.js", "Python", "AWS"];
+const openTo = "Open to remote roles with US companies and nearshore teams.";
 
 export const profile = {
   name: "Emiliano Pérez Murillo",
   role: "Full Stack Engineer",
-  location: "León, Mexico (Remote)",
+  location,
   email: "emiperez.dev@gmail.com",
   linkedin: "https://www.linkedin.com/in/emiliano-perez-247985219/",
   github: "https://github.com/emiperezdev",
   cv,
   photo,
-  coreStack: ["TypeScript", "React", "Node.js", "Python", "AWS"],
+  heroTitle: "I build and ship full products with TypeScript, React, Node.js and Python.",
+  lede: `${yearsOfExperience} years of professional experience, including real-time financial dashboards for banks and brokerage firms. I also built, run and sell Promolu, a SaaS with paying customers in Latin America and the US.`,
+  openTo,
   facts: [
-    { label: "Experience", value: "3 years" },
-    { label: "Domain", value: "Fintech · SaaS" },
-    { label: "Certification", value: "AWS Cloud Practitioner" },
-    { label: "Education", value: "B.S. Software Eng.", sub: "La Salle Bajío · 2021–2025" },
+    { label: "Experience", value: `${yearsOfExperience} years` },
+    { label: "Focus", value: "Full stack" },
+    { label: "Core stack", value: stack.join(" · ") },
+    { label: "Location", value: location },
     { label: "English", value: "C1" },
+    { label: "Certification", value: "AWS Cloud Practitioner" },
+    { label: "Education", value: "B.S. Software Engineering", sub: "La Salle Bajío · 2021–2025" },
   ],
-  about:
-    "Full stack engineer with experience in fintech, building real-time dashboards for banks and brokerage firms. Also the founder of a SaaS that I built, run and sell on my own.",
+};
+
+/** Page <title> and meta description, derived from the profile so they can't drift. */
+export const site = {
+  title: `${profile.name} — ${profile.role}`,
+  description: `${profile.role} (${stack.join(", ")}) based in ${city}. ${openTo}`,
 };
 
 export interface Project {
   name: string;
+  image: ImageMetadata;
   badge: string;
   description: string;
   problem: string;
@@ -32,12 +50,12 @@ export interface Project {
   role: string;
   stack: string[];
   url: string;
-  label: string;
 }
 
 export const projects: Project[] = [
   {
     name: "Promolu",
+    image: promoluShot,
     badge: "Paying customers · LatAm & US",
     description:
       "SaaS for digital loyalty cards (stamps, points, memberships, coupons) that live in Apple Wallet and Google Wallet.",
@@ -48,10 +66,10 @@ export const projects: Project[] = [
     role: "Creator and sole developer. I built and deployed it, and I sell it on my own.",
     stack: ["TypeScript", "Next.js", "React", "Fastify", "PostgreSQL", "Drizzle ORM", "Stripe", "Apple Wallet", "Google Wallet", "Cloudflare", "Railway"],
     url: "https://promolu.com",
-    label: "promolu.com",
   },
   {
     name: "Zaperia",
+    image: zaperiaShot,
     badge: "In production",
     description: "Sales system for shoe stores that sell by sample, without holding stock.",
     problem: "Stores selling from samples don't fit generic POS or inventory tools.",
@@ -60,10 +78,10 @@ export const projects: Project[] = [
     role: "Creator and sole developer. I designed and built the whole system.",
     stack: ["TypeScript", "Next.js", "React", "Fastify", "PostgreSQL + RLS", "Drizzle ORM", "Cloudflare", "Railway"],
     url: "https://zaperia.com",
-    label: "zaperia.com",
   },
   {
     name: "Calzado Mía",
+    image: calzadomiaShot,
     badge: "Landing page",
     description:
       "B2B landing page for a footwear manufacturer that sells wholesale to distributors and retail chains.",
@@ -74,7 +92,6 @@ export const projects: Project[] = [
     role: "Creator and sole developer. I designed and built the site.",
     stack: ["Astro", "shadcn/ui", "Cloudflare"],
     url: "https://calzadomia.com",
-    label: "calzadomia.com",
   },
 ];
 

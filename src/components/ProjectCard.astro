@@ -1,47 +1,61 @@
 ---
+import { Image } from "astro:assets";
 import { ArrowUpRight } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { Project } from "@/data/content";
+import { externalLink } from "@/lib/links";
 
-interface Props { p: Project; delay?: number }
-const { p, delay = 0 } = Astro.props;
-const cols: [string, string][] = [["Problem", p.problem], ["Solution", p.solution], ["My role", p.role]];
+interface Props {
+  project: Project;
+  /** Spans both grid columns, with the screenshot beside the text. */
+  wide?: boolean;
+  delay?: number;
+}
+const { project: p, wide = false, delay = 0 } = Astro.props;
+const host = new URL(p.url).hostname;
+const details = [
+  ["Problem", p.problem],
+  ["Solution", p.solution],
+  ["My role", p.role],
+];
 ---
-<div class="reveal" style={`--d:${delay}s`}>
-  <Card className="spotlight gap-0 overflow-hidden p-0">
-    {/* TODO: replace this placeholder with a real screenshot: <Image src={...} alt="..." class="w-full" /> */}
-    <div class="relative flex aspect-[21/8] items-center justify-center overflow-hidden border-b bg-gradient-to-br from-accent via-secondary to-accent text-center text-sm text-muted-foreground">
-      <div class="absolute inset-0 opacity-60 [background:radial-gradient(circle_at_1px_1px,currentColor_1px,transparent_0)_0_0/18px_18px]"></div>
-      <div class="relative rounded-xl border bg-background/80 px-5 py-3 backdrop-blur">
-        Screenshot placeholder · <span class="font-semibold text-foreground">{p.name}</span>
-      </div>
+<article
+  class:list={["reveal surface flex flex-col overflow-hidden", wide && "md:col-span-2 md:grid md:grid-cols-[1.35fr_1fr]"]}
+  style={`--d:${delay}s`}
+>
+  <a
+    href={p.url}
+    {...externalLink}
+    aria-label={`Open ${host}`}
+    class:list={["group relative block aspect-video overflow-hidden border-b bg-muted", wide && "md:aspect-auto md:min-h-full md:border-b-0 md:border-r"]}
+  >
+    <Image
+      src={p.image}
+      alt={`${p.name} website screenshot`}
+      widths={[640, 960, 1280]}
+      sizes="(min-width: 1180px) 650px, 100vw"
+      class="size-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+    />
+  </a>
+
+  <div class="flex flex-col gap-3.5 p-7">
+    <div class="flex flex-wrap items-baseline justify-between gap-3">
+      <h3 class="text-[28px] font-bold leading-tight">{p.name}</h3>
+      <span class="rounded-full bg-success-bg px-2.5 py-1 text-[13px] font-semibold text-success">{p.badge}</span>
     </div>
+    <p class="text-base leading-relaxed text-muted-foreground">{p.description}</p>
 
-    <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3 px-6 pt-6 md:px-8">
-      <div>
-        <CardTitle className="text-3xl font-bold tracking-tight md:text-4xl">{p.name}</CardTitle>
-        <p class="mt-2 max-w-prose text-muted-foreground">{p.description}</p>
-      </div>
-      <Badge className="bg-accent text-accent-foreground">{p.badge}</Badge>
-    </CardHeader>
+    <dl class="grid gap-2.5 text-sm leading-relaxed">
+      {details.map(([term, text]) => (
+        <div><dt class="inline font-semibold">{term} · </dt><dd class="inline text-muted-foreground">{text}</dd></div>
+      ))}
+    </dl>
 
-    <CardContent className="px-6 pb-6 md:px-8 md:pb-8">
-      <div class="mt-2 grid gap-3 md:grid-cols-3">
-        {cols.map(([h, t]) => (
-          <div class="rounded-xl border bg-background/60 p-4 text-sm">
-            <p class="mb-1.5 text-[11px] font-semibold uppercase tracking-widest text-primary">{h}</p>
-            <p>{t}</p>
-          </div>
-        ))}
-      </div>
-      <div class="mt-5 flex flex-wrap items-center justify-between gap-4">
-        <div class="flex min-w-0 flex-1 flex-wrap gap-1.5">
-          {p.stack.map((s) => <Badge variant="outline" className="font-normal">{s}</Badge>)}
-        </div>
-        <a href={p.url} target="_blank" rel="noopener noreferrer" class={buttonVariants()}>{p.label} <ArrowUpRight /></a>
-      </div>
-    </CardContent>
-  </Card>
-</div>
+    <ul class="flex flex-wrap gap-1.5" aria-label={`${p.name} tech stack`}>
+      {p.stack.map((s) => <li class="rounded-md bg-secondary px-2.5 py-1 text-[13px] text-secondary-foreground">{s}</li>)}
+    </ul>
+
+    <a href={p.url} {...externalLink} class="mt-auto inline-flex w-fit items-center gap-1.5 pt-1 text-[15px] font-semibold text-primary hover:underline">
+      Visit {host} <ArrowUpRight className="size-4" aria-hidden="true" />
+    </a>
+  </div>
+</article>

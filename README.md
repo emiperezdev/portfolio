@@ -22,4 +22,4 @@ Personal portfolio built with Astro, Tailwind CSS v4 and shadcn/ui. Static outpu
 
 ## Project screenshots
 
-Placeholders live in `src/components/ProjectCard.astro` (see the `TODO`).
+Screenshots live in `src/assets/projects/` and are wired up in `src/data/content.ts`.

@@ -1,20 +1,17 @@
 ---
 import { Moon, Sun } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
+import { themeToggleButton } from "@/lib/button-styles";
 ---
-<button
-  id="theme-toggle"
-  type="button"
-  aria-label="Toggle dark mode"
-  class={buttonVariants({ variant: "outline", size: "icon", className: "rounded-full" })}
->
+<button id="theme-toggle" type="button" aria-label="Toggle dark mode" class={themeToggleButton}>
   <Sun className="hidden dark:block" />
   <Moon className="dark:hidden" />
 </button>
 
 <script>
+  import { DARK_CLASS, THEME_DARK, THEME_KEY, THEME_LIGHT } from "@/lib/theme";
+
   document.getElementById("theme-toggle")?.addEventListener("click", () => {
-    const dark = document.documentElement.classList.toggle("dark");
-    localStorage.setItem("theme", dark ? "dark" : "light");
+    const isDark = document.documentElement.classList.toggle(DARK_CLASS);
+    localStorage.setItem(THEME_KEY, isDark ? THEME_DARK : THEME_LIGHT);
   });
 </script>

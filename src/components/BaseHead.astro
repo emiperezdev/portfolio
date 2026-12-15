@@ -1,0 +1,34 @@
+---
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/space-grotesk/700.css";
+import "../index.css";
+import { site } from "@/data/content";
+import { DARK_CLASS, JS_CLASS, THEME_DARK, THEME_KEY } from "@/lib/theme";
+
+const { title, description } = site;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+{/* Runs before first paint so the saved theme never flashes. */}
+<script is:inline define:vars={{ DARK_CLASS, JS_CLASS, THEME_DARK, THEME_KEY }}>
+  const root = document.documentElement;
+  root.classList.add(JS_CLASS);
+  const saved = localStorage.getItem(THEME_KEY);
+  const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
+  root.classList.toggle(DARK_CLASS, saved ? saved === THEME_DARK : prefersDark);
+</script>
