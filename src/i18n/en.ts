@@ -32,7 +32,7 @@ export const en: Dictionary = {
     heroTitle: "I build full products.",
     heroStack: "TypeScript, React, Node.js & Python.",
     lede: (years) =>
-      `${years} years of working experience. Real-time dashboards for banks and brokers. A SaaS with paying customers in LatAm and the US.`,
+      `${years} years of working experience. Real-time dashboards for banks and brokers. A SaaS with paying customers in LatAm.`,
     openTo: "Open to remote or hybrid roles",
     experience: { label: "Experience", value: (years) => `${years} years` },
     credentials: {
@@ -46,7 +46,7 @@ export const en: Dictionary = {
     promolu: {
       badge: "In production · paying customers",
       description:
-        "SaaS for digital loyalty cards (stamps, points, memberships, coupons) in Apple Wallet and Google Wallet, used by businesses in LatAm and the US.",
+        "SaaS for digital loyalty cards (stamps, points, memberships, coupons) in Apple Wallet and Google Wallet, used by businesses in LatAm.",
       problem: "Businesses need to bring customers back, and paper cards get lost and can't reach anyone.",
       solution:
         "Wallet cards with automatic notifications by geolocation (200 m), birthday and inactivity, plus instant promotions.",
